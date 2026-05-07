@@ -1,0 +1,1021 @@
+cells:
+  - kind: 2
+    value: "--Question 1: Create Tables and Populate Data\r
+
+      \r
+
+      /*====================================================\r
+
+      \  TABLE: CUSTOMER\r
+
+      ====================================================*/\r
+
+      CREATE TABLE CUSTOMER (\r
+
+      \    CUSTOMER_ID NUMBER(5) PRIMARY KEY,\r
+
+      \    FIRST_NAME VARCHAR2(30),\r
+
+      \    SURNAME VARCHAR2(30),\r
+
+      \    ADDRESS VARCHAR2(100),\r
+
+      \    CONTACT_NUMBER VARCHAR2(20),\r
+
+      \    EMAIL VARCHAR2(50)\r
+
+      );\r
+
+      \r
+
+      /*====================================================\r
+
+      \  TABLE: EMPLOYEE\r
+
+      ====================================================*/\r
+
+      CREATE TABLE EMPLOYEE (\r
+
+      \    EMPLOYEE_ID VARCHAR2(10) PRIMARY KEY,\r
+
+      \    FIRST_NAME VARCHAR2(30),\r
+
+      \    SURNAME VARCHAR2(30),\r
+
+      \    CONTACT_NUMBER VARCHAR2(20),\r
+
+      \    ADDRESS VARCHAR2(100),\r
+
+      \    EMAIL VARCHAR2(50)\r
+
+      );\r
+
+      \r
+
+      /*====================================================\r
+
+      \  TABLE: DONATOR\r
+
+      ====================================================*/\r
+
+      CREATE TABLE DONATOR (\r
+
+      \    DONATOR_ID NUMBER(5) PRIMARY KEY,\r
+
+      \    FIRST_NAME VARCHAR2(30),\r
+
+      \    SURNAME VARCHAR2(30),\r
+
+      \    CONTACT_NUMBER VARCHAR2(20),\r
+
+      \    EMAIL VARCHAR2(50)\r
+
+      );\r
+
+      \r
+
+      /*====================================================\r
+
+      \  TABLE: DONATION\r
+
+      ====================================================*/\r
+
+      CREATE TABLE DONATION (\r
+
+      \    DONATION_ID NUMBER(5) PRIMARY KEY,\r
+
+      \    DONATOR_ID NUMBER(5),\r
+
+      \    DONATION VARCHAR2(100),\r
+
+      \    PRICE NUMBER(10,2),\r
+
+      \    DONATION_DATE DATE,\r
+
+      \    CONSTRAINT FK_DONATOR\r
+
+      \        FOREIGN KEY (DONATOR_ID)\r
+
+      \        REFERENCES DONATOR(DONATOR_ID)\r
+
+      );\r
+
+      \r
+
+      /*====================================================\r
+
+      \  TABLE: DELIVERY\r
+
+      ====================================================*/\r
+
+      CREATE TABLE DELIVERY (\r
+
+      \    DELIVERY_ID NUMBER(5) PRIMARY KEY,\r
+
+      \    DELIVERY_NOTES VARCHAR2(100),\r
+
+      \    DISPATCH_DATE DATE,\r
+
+      \    DELIVERY_DATE DATE\r
+
+      );\r
+
+      \r
+
+      \r
+
+      /*====================================================\r
+
+      \  TABLE: RETURNS\r
+
+      ====================================================*/\r
+
+      CREATE TABLE RETURNS (\r
+
+      \    RETURN_ID VARCHAR2(10) PRIMARY KEY,\r
+
+      \    RETURN_DATE DATE,\r
+
+      \    REASON VARCHAR2(100),\r
+
+      \    CUSTOMER_ID NUMBER(5),\r
+
+      \    DONATION_ID NUMBER(5),\r
+
+      \    EMPLOYEE_ID VARCHAR2(10),\r
+
+      \    CONSTRAINT FK_RET_CUSTOMER\r
+
+      \        FOREIGN KEY (CUSTOMER_ID)\r
+
+      \        REFERENCES CUSTOMER(CUSTOMER_ID),\r
+
+      \    CONSTRAINT FK_RET_DONATION\r
+
+      \        FOREIGN KEY (DONATION_ID)\r
+
+      \        REFERENCES DONATION(DONATION_ID),\r
+
+      \    CONSTRAINT FK_RET_EMPLOYEE\r
+
+      \        FOREIGN KEY (EMPLOYEE_ID)\r
+
+      \        REFERENCES EMPLOYEE(EMPLOYEE_ID)\r
+
+      );\r
+
+      \r
+
+      /*====================================================\r
+
+      \  TABLE: INVOICE\r
+
+      ====================================================*/\r
+
+      CREATE TABLE INVOICE (\r
+
+      \    INVOICE_NUM NUMBER(5) PRIMARY KEY,\r
+
+      \    CUSTOMER_ID NUMBER(5),\r
+
+      \    INVOICE_DATE DATE,\r
+
+      \    EMPLOYEE_ID VARCHAR2(10),\r
+
+      \    DONATION_ID NUMBER(5),\r
+
+      \    DELIVERY_ID NUMBER(5),\r
+
+      \    CONSTRAINT FK_INV_CUSTOMER\r
+
+      \        FOREIGN KEY (CUSTOMER_ID)\r
+
+      \        REFERENCES CUSTOMER(CUSTOMER_ID),\r
+
+      \    CONSTRAINT FK_INV_EMPLOYEE\r
+
+      \        FOREIGN KEY (EMPLOYEE_ID)\r
+
+      \        REFERENCES EMPLOYEE(EMPLOYEE_ID),\r
+
+      \    CONSTRAINT FK_INV_DONATION\r
+
+      \        FOREIGN KEY (DONATION_ID)\r
+
+      \        REFERENCES DONATION(DONATION_ID),\r
+
+      \    CONSTRAINT FK_INV_DELIVERY\r
+
+      \        FOREIGN KEY (DELIVERY_ID)\r
+
+      \        REFERENCES DELIVERY(DELIVERY_ID)\r
+
+      );"
+    languageId: oracle-sql
+  - kind: 2
+    value: "--INSERT STATEMENTS\r
+
+      \r
+
+      /*====================================================\r
+
+      \  CUSTOMER DATA\r
+
+      ====================================================*/\r
+
+      INSERT INTO CUSTOMER VALUES (11011,'Jack','Smith','18 Water
+      Rd','0877277521','jsmith@isat.com');\r
+
+      INSERT INTO CUSTOMER VALUES (11012,'Pat','Hendricks','22 Water
+      Rd','0863257857','ph@mcom.co.za');\r
+
+      INSERT INTO CUSTOMER VALUES (11013,'Andre','Clark','101 Summer
+      Lane','0834567891','aclark@mcom.co.za');\r
+
+      INSERT INTO CUSTOMER VALUES (11014,'Kevin','Jones','55 Mountain
+      Way','0612547895','kj@isat.co.za');\r
+
+      INSERT INTO CUSTOMER VALUES (11015,'Lucy','Williams','5 Main
+      Rd','0827238521','lw@mcal.co.za');\r
+
+      \r
+
+      /*====================================================\r
+
+      \  EMPLOYEE DATA\r
+
+      ====================================================*/\r
+
+      INSERT INTO EMPLOYEE VALUES ('emp101','Jeff','Davis','0877277521','10 Main
+      Road','jd@isat.com');\r
+
+      INSERT INTO EMPLOYEE VALUES ('emp102','Kevin','Marks','0837777522','18
+      Water Road','km@isat.com');\r
+
+      INSERT INTO EMPLOYEE VALUES ('emp103','Adanya','Andrews','071117523','21
+      Circle Drive','aa@isat.com');\r
+
+      INSERT INTO EMPLOYEE VALUES ('emp104','Adebayo','Dryer','0797215244','1
+      Sea Road','aryer@isat.com');\r
+
+      INSERT INTO EMPLOYEE VALUES ('emp105','Xolani','Samson','0827122255','12
+      Main Road','xosam@isat.com');\r
+
+      \r
+
+      /*====================================================\r
+
+      \  DONATOR DATA\r
+
+      ====================================================*/\r
+
+      INSERT INTO DONATOR VALUES
+      (20111,'Jeff','Watson','0827172250','jwatson@ymail.com');\r
+
+      INSERT INTO DONATOR VALUES
+      (20112,'Stephen','Jones','0837865670','jonesS@ymail.com');\r
+
+      INSERT INTO DONATOR VALUES
+      (20113,'James','Joe','0878978650','jj@isat.com');\r
+
+      INSERT INTO DONATOR VALUES
+      (20114,'Kelly','Ross','0826575650','kross@isat.com');\r
+
+      INSERT INTO DONATOR VALUES
+      (20115,'Abraham','Clark','0797654310','aclark@ymail.com');\r
+
+      \r
+
+      /*====================================================\r
+
+      \  DONATION DATA\r
+
+      ====================================================*/\r
+
+      INSERT INTO DONATION VALUES (7111,20111,'KIC
+      Fridge',599,TO_DATE('01-MAY-2024','DD-MON-YYYY'));\r
+
+      INSERT INTO DONATION VALUES (7112,20112,'Samsung 42inch
+      LCD',1299,TO_DATE('03-MAY-2024','DD-MON-YYYY'));\r
+
+      INSERT INTO DONATION VALUES (7113,20113,'Sharp
+      Microwave',1599,TO_DATE('03-MAY-2024','DD-MON-YYYY'));\r
+
+      INSERT INTO DONATION VALUES (7114,20115,'6 Seat Dining Room
+      Table',799,TO_DATE('05-MAY-2024','DD-MON-YYYY'));\r
+
+      INSERT INTO DONATION VALUES (7115,20114,'Lazyboy
+      Sofa',1199,TO_DATE('07-MAY-2024','DD-MON-YYYY'));\r
+
+      INSERT INTO DONATION VALUES (7116,20113,'JVC Surround Sound
+      System',179,TO_DATE('09-MAY-2024','DD-MON-YYYY'));\r
+
+      \r
+
+      /*====================================================\r
+
+      \  DELIVERY DATA\r
+
+      ====================================================*/\r
+
+      INSERT INTO DELIVERY VALUES (511,'Double packaging
+      requested',TO_DATE('10-MAY-2024','DD-MON-YYYY'),TO_DATE('15-MAY-2024','DD\
+      -MON-YYYY'));\r
+
+      INSERT INTO DELIVERY VALUES (512,'Delivery to work
+      address',TO_DATE('12-MAY-2024','DD-MON-YYYY'),TO_DATE('15-MAY-2024','DD-M\
+      ON-YYYY'));\r
+
+      INSERT INTO DELIVERY VALUES (513,'Signature
+      required',TO_DATE('12-MAY-2024','DD-MON-YYYY'),TO_DATE('17-MAY-2024','DD-\
+      MON-YYYY'));\r
+
+      INSERT INTO DELIVERY VALUES (514,'No
+      notes',TO_DATE('12-MAY-2024','DD-MON-YYYY'),TO_DATE('15-MAY-2024','DD-MON\
+      -YYYY'));\r
+
+      INSERT INTO DELIVERY VALUES (515,'Birthday present wrapping
+      required',TO_DATE('11-MAY-2024','DD-MON-YYYY'),TO_DATE('19-MAY-2024','DD-\
+      MON-YYYY'));\r
+
+      INSERT INTO DELIVERY VALUES ( 516,'Handle with
+      care',TO_DATE('13-MAY-2024','DD-MON-YYYY'),TO_DATE('18-MAY-2024','DD-MON-\
+      YYYY'));\r
+
+      /*====================================================\r
+
+      \  RETURNS DATA\r
+
+      ====================================================*/\r
+
+      INSERT INTO RETURNS VALUES
+      ('ret001',TO_DATE('25-MAY-2024','DD-MON-YYYY'),'Customer not satisfied
+      with product',11011,7116,'emp101');\r
+
+      INSERT INTO RETURNS VALUES
+      ('ret002',TO_DATE('25-MAY-2024','DD-MON-YYYY'),'Product had broken
+      section',11013,7114,'emp103');\r
+
+      \r
+
+      /*====================================================\r
+
+      \  INVOICE DATA\r
+
+      ====================================================*/\r
+
+      INSERT INTO INVOICE VALUES
+      (8111,11011,TO_DATE('15-MAY-2024','DD-MON-YYYY'),'emp103',7111,511);\r
+
+      INSERT INTO INVOICE VALUES
+      (8112,11013,TO_DATE('15-MAY-2024','DD-MON-YYYY'),'emp101',7114,512);\r
+
+      INSERT INTO INVOICE VALUES
+      (8113,11012,TO_DATE('17-MAY-2024','DD-MON-YYYY'),'emp101',7112,513);\r
+
+      INSERT INTO INVOICE VALUES
+      (8114,11015,TO_DATE('17-MAY-2024','DD-MON-YYYY'),'emp102',7113,514);\r
+
+      INSERT INTO INVOICE VALUES
+      (8115,11011,TO_DATE('17-MAY-2024','DD-MON-YYYY'),'emp102',7115,515);\r
+
+      INSERT INTO INVOICE VALUES
+      (8116,11015,TO_DATE('18-MAY-2024','DD-MON-YYYY'),'emp103',7116,516);\r
+
+      \r
+
+      COMMIT;\r\n"
+    languageId: oracle-sql
+  - kind: 2
+    value: "-- View all tables\r
+
+      SELECT * FROM CUSTOMER;\r
+
+      SELECT * FROM EMPLOYEE;\r
+
+      SELECT * FROM DONATOR;\r
+
+      SELECT * FROM DONATION;\r
+
+      SELECT * FROM DELIVERY;\r
+
+      SELECT * FROM RETURNS;\r
+
+      SELECT * FROM INVOICE;\r\n"
+    languageId: oracle-sql
+  - kind: 2
+    value: "-- QUESTION 2\r
+
+      --SQL Query Report\r
+
+      SELECT\r
+
+      \    c.first_name || ' ' || c.surname AS customer_name,\r
+
+      \    i.employee_id,\r
+
+      \    dly.delivery_notes,\r
+
+      \    dn.donation,\r
+
+      \    i.invoice_num,\r
+
+      \    i.invoice_date\r
+
+      -- Join the relevant tables to get the required information\r
+
+      FROM invoice i\r
+
+      -- Join the customer table to get customer details \r
+
+      JOIN customer c\r
+
+      \    ON i.customer_id = c.customer_id\r
+
+      JOIN delivery dly\r
+
+      \    ON i.delivery_id = dly.delivery_id\r
+
+      JOIN donation dn\r
+
+      \    ON i.donation_id = dn.donation_id\r
+
+      WHERE i.invoice_date < TO_DATE('18-MAY-2024','DD-MON-YYYY');"
+    languageId: oracle-sql
+  - kind: 2
+    value: "--Question 3\r
+
+      -- Create Funding Table\r
+
+      CREATE TABLE FUNDING (\r
+
+      \    FUNDING_ID NUMBER(5) PRIMARY KEY,\r
+
+      \    FUNDER VARCHAR2(50),\r
+
+      \    FUNDING_AMOUNT NUMBER(10,2)\r
+
+      );"
+    languageId: oracle-sql
+  - kind: 2
+    value: "--Create Sequence\r
+
+      CREATE SEQUENCE FUNDING_SEQ\r
+
+      START WITH 1\r
+
+      INCREMENT BY 1;"
+    languageId: oracle-sql
+  - kind: 2
+    value: "-- Insert Statements\r
+
+      INSERT INTO FUNDING\r
+
+      VALUES (FUNDING_SEQ.NEXTVAL,'KAI CENAT Foundation',5000);\r
+
+      \r
+
+      INSERT INTO FUNDING\r
+
+      VALUES (FUNDING_SEQ.NEXTVAL,'MR BEAST Charity Fund',8000);\r
+
+      \r
+
+      COMMIT;"
+    languageId: oracle-sql
+  - kind: 2
+    value: "--Display Funding Table\r
+
+      SELECT * FROM FUNDING;"
+    languageId: oracle-sql
+  - kind: 2
+    value: "--Question 4\r
+
+      --PL/SQL Query Using Cursor and %ROWTYPE\r
+
+      SET SERVEROUTPUT ON;\r
+
+      \r
+
+      DECLARE\r
+
+      \r
+
+      \    -- Define a cursor to retrieve return details\r
+
+      \    CURSOR return_cursor IS\r
+
+      \    -- Join the relevant tables to get the required information\r
+
+      \        SELECT\r
+
+      \            c.first_name || ' ' || c.surname AS customer_name,\r
+
+      \            d.donation,\r
+
+      \            d.price,\r
+
+      \            r.reason\r
+
+      \        FROM customer c\r
+
+      \        -- Join the returns table to get return details\r
+
+      \        JOIN returns r\r
+
+      \            ON c.customer_id = r.customer_id\r
+
+      \        -- Join the donation table to get donation details\r
+
+      \        JOIN donation d\r
+
+      \            ON r.donation_id = d.donation_id;\r
+
+      \r
+
+      \    return_record return_cursor%ROWTYPE;\r
+
+      \r
+
+      BEGIN\r
+
+      \r
+
+      \    -- Open the cursor\r
+
+      \    OPEN return_cursor;\r
+
+      \r
+
+      \    LOOP\r
+
+      \r
+
+      \        -- Fetch the next record from the cursor\r
+
+      \        FETCH return_cursor INTO return_record;\r
+
+      \r
+
+      \        EXIT WHEN return_cursor%NOTFOUND;\r
+
+      \r
+
+      \        -- Display the return details\r
+
+      \        DBMS_OUTPUT.PUT_LINE(\r
+
+      \            'Customer: ' || return_record.customer_name ||\r
+
+      \            ' | Donation: ' || return_record.donation ||\r
+
+      \            ' | Price: R' || return_record.price ||\r
+
+      \            ' | Return Reason: ' || return_record.reason\r
+
+      \        );\r
+
+      \r
+
+      \    END LOOP;\r
+
+      \r
+
+      \    -- Close the cursor\r
+
+      \    CLOSE return_cursor;\r
+
+      \r
+
+      END;\r
+
+      /"
+    languageId: oracle-sql
+  - kind: 2
+    value: "-- Question 5\r
+
+      --PL/SQL Query\r
+
+      SET SERVEROUTPUT ON;\r
+
+      \r
+
+      DECLARE\r
+
+      \r
+
+      \    -- Variables to hold retrieved data\r
+
+      \    v_customer_name VARCHAR2(100);\r
+
+      \    v_employee_name VARCHAR2(100);\r
+
+      \    v_donation VARCHAR2(100);\r
+
+      \    v_dispatch_date DATE;\r
+
+      \    v_delivery_date DATE;\r
+
+      \    v_days NUMBER;\r
+
+      \r
+
+      BEGIN\r
+
+      \r
+
+      \    -- Retrieve details for customer with ID 11013\r
+
+      \    SELECT\r
+
+      \        c.first_name || ' ' || c.surname,\r
+
+      \        e.first_name || ' ' || e.surname,\r
+
+      \        d.donation,\r
+
+      \        dl.dispatch_date,\r
+
+      \        dl.delivery_date,\r
+
+      \        (dl.delivery_date - dl.dispatch_date)\r
+
+      \        -- Calculate the number of days between dispatch and delivery\r
+
+      \    INTO\r
+
+      \        v_customer_name,\r
+
+      \        v_employee_name,\r
+
+      \        v_donation,\r
+
+      \        v_dispatch_date,\r
+
+      \        v_delivery_date,\r
+
+      \        v_days\r
+
+      \        \r
+
+      \        -- Retrieve details for customer with ID 11013\r
+
+      \    FROM customer c\r
+
+      \    -- Join the relevant tables to get the required information\r
+
+      \    JOIN invoice i\r
+
+      \        ON c.customer_id = i.customer_id\r
+
+      \    JOIN employee e\r
+
+      \        ON i.employee_id = e.employee_id\r
+
+      \    JOIN donation d\r
+
+      \        ON i.donation_id = d.donation_id\r
+
+      \    JOIN delivery dl\r
+
+      \        ON i.delivery_id = dl.delivery_id\r
+
+      \    WHERE c.customer_id = 11013;\r
+
+      \r
+
+      \    -- Output the results\r
+
+      \    DBMS_OUTPUT.PUT_LINE('Customer Name: ' || v_customer_name);\r
+
+      \    DBMS_OUTPUT.PUT_LINE('Employee Name: ' || v_employee_name);\r
+
+      \    DBMS_OUTPUT.PUT_LINE('Donation Purchased: ' || v_donation);\r
+
+      \    DBMS_OUTPUT.PUT_LINE('Dispatch Date: ' || v_dispatch_date);\r
+
+      \    DBMS_OUTPUT.PUT_LINE('Delivery Date: ' || v_delivery_date);\r
+
+      \    DBMS_OUTPUT.PUT_LINE('Days Between Dates: ' || v_days || ' days');\r
+
+      \r
+
+      END;\r
+
+      /"
+    languageId: oracle-sql
+  - kind: 2
+    value: "-- Question 6\r
+
+      --PL/SQL Query with Customer Rating\r
+
+      SET SERVEROUTPUT ON;\r
+
+      \r
+
+      DECLARE\r
+
+      \r
+
+      \    -- Cursor to fetch customer information and total amount spent\r
+
+      \    CURSOR customer_cursor IS\r
+
+      \        SELECT\r
+
+      \            c.first_name || ' ' || c.surname AS customer_name,\r
+
+      \            SUM(d.price) AS total_spent\r
+
+      \        FROM customer c\r
+
+      \        JOIN invoice i\r
+
+      \            ON c.customer_id = i.customer_id\r
+
+      \        JOIN donation d\r
+
+      \            ON i.donation_id = d.donation_id\r
+
+      \        GROUP BY c.first_name, c.surname;\r
+
+      \r
+
+      \    -- Variable to hold customer rating\r
+
+      \    v_rating VARCHAR2(20);\r
+
+      \r
+
+      BEGIN\r
+
+      \r
+
+      \    -- Loop through each customer and calculate rating based on total
+      spent\r
+
+      \    FOR customer_record IN customer_cursor LOOP\r
+
+      \r
+
+      \        CASE\r
+
+      \            WHEN customer_record.total_spent >= 1500 THEN\r
+
+      \                v_rating := '(*)';\r
+
+      \            ELSE\r
+
+      \                v_rating := '';\r
+
+      \        END CASE;\r
+
+      \r
+
+      \        -- Output customer information with rating\r
+
+      \        DBMS_OUTPUT.PUT_LINE(\r
+
+      \            'Customer: ' || customer_record.customer_name ||\r
+
+      \            ' | Total Spent: R' || customer_record.total_spent ||\r
+
+      \            ' | Rating: ' || v_rating\r
+
+      \        );\r
+
+      \r
+
+      \    END LOOP;\r
+
+      \r
+
+      END;\r
+
+      /"
+    languageId: oracle-sql
+  - kind: 2
+    value: "--Question 7\r
+
+      --Question 7.1 – %TYPE Attribute\r
+
+      SET SERVEROUTPUT ON;\r
+
+      \r
+
+      DECLARE\r
+
+      \r
+
+      \    /* Variable uses the same datatype as EMPLOYEE.FIRST_NAME */\r
+
+      \    v_name EMPLOYEE.FIRST_NAME%TYPE;\r
+
+      \r
+
+      BEGIN\r
+
+      \r
+
+      \    -- Retrieve the first name of the employee with ID 'emp101'\r
+
+      \    SELECT first_name\r
+
+      \    INTO v_name\r
+
+      \    FROM employee\r
+
+      \    WHERE employee_id = 'emp101';\r
+
+      \r
+
+      \    -- Output the employee's name\r
+
+      \    DBMS_OUTPUT.PUT_LINE('Employee Name: ' || v_name);\r
+
+      \r
+
+      END;\r
+
+      /"
+    languageId: oracle-sql
+  - kind: 2
+    value: "--Question 7.2 – %ROWTYPE Attribute\r
+
+      SET SERVEROUTPUT ON;\r
+
+      \r
+
+      DECLARE\r
+
+      \r
+
+      \    /* Variable stores an entire row from CUSTOMER table */\r
+
+      \    v_customer CUSTOMER%ROWTYPE;\r
+
+      \r
+
+      BEGIN\r
+
+      \r
+
+      \    -- Retrieving a record from the CUSTOMER table into the v_customer
+      variable\r
+
+      \    SELECT *\r
+
+      \    INTO v_customer\r
+
+      \    FROM customer\r
+
+      \    WHERE customer_id = 11011;\r
+
+      \r
+
+      \    -- Displaying the first name and surname from the retrieved record\r
+
+      \    DBMS_OUTPUT.PUT_LINE(\r
+
+      \        'Customer Name: ' ||\r
+
+      \        v_customer.first_name || ' ' ||\r
+
+      \        v_customer.surname\r
+
+      \    );\r
+
+      \r
+
+      \    -- Displaying the email address from the same record\r
+
+      \    DBMS_OUTPUT.PUT_LINE(\r
+
+      \        'Customer Email: ' ||\r
+
+      \        v_customer.email\r
+
+      \    );\r
+
+      \r
+
+      END;\r
+
+      /"
+    languageId: oracle-sql
+  - kind: 2
+    value: "--Question 7.3 – System Defined Exception\r
+
+      SET SERVEROUTPUT ON;\r
+
+      \r
+
+      DECLARE\r
+
+      \r
+
+      \    -- Variable to store employee name\r
+
+      \    v_employee_name VARCHAR2(50);\r
+
+      \r
+
+      BEGIN\r
+
+      \r
+
+      \    -- This query will return no rows \r
+
+      \    SELECT first_name\r
+
+      \    INTO v_employee_name\r
+
+      \    FROM employee\r
+
+      \    WHERE employee_id = 'emp999';\r
+
+      \r
+
+      \    -- This line will not execute if the above query raises
+      NO_DATA_FOUND\r
+
+      \    DBMS_OUTPUT.PUT_LINE(v_employee_name);\r
+
+      \r
+
+      EXCEPTION\r
+
+      \    -- Handle the NO_DATA_FOUND exception when no employee is found\r
+
+      \    WHEN NO_DATA_FOUND THEN\r
+
+      \        DBMS_OUTPUT.PUT_LINE('Error: Employee does not exist.');\r
+
+      \r
+
+      END;\r
+
+      /"
+    languageId: oracle-sql
+  - kind: 2
+    value: "--Question 7.4 – User Defined Exception\r
+
+      SET SERVEROUTPUT ON;\r
+
+      \r
+
+      DECLARE\r
+
+      \    -- Variable to store funding amount\r
+
+      \    v_amount NUMBER := 150;\r
+
+      \r
+
+      \    -- User-defined exception \r
+
+      \    insufficient_amount EXCEPTION;\r
+
+      \r
+
+      BEGIN\r
+
+      \r
+
+      \    -- Raise exception if amount is too low \r
+
+      \    IF v_amount < 300 THEN\r
+
+      \        RAISE insufficient_amount;\r
+
+      \    END IF;\r
+
+      \r
+
+      \    -- If amount is sufficient, proceed with funding logic (not
+      implemented here)\r
+
+      \    DBMS_OUTPUT.PUT_LINE('Funding amount accepted.');\r
+
+      \r
+
+      EXCEPTION\r
+
+      \    \r
+
+      \    -- Handle user-defined exception\r
+
+      \    WHEN insufficient_amount THEN\r
+
+      \        DBMS_OUTPUT.PUT_LINE(\r
+
+      \            'Error: Funding amount must be at least R300.'\r
+
+      \        );\r
+
+      \r
+
+      END;\r
+
+      /"
+    languageId: oracle-sql
